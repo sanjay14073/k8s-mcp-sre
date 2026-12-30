@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "k8s-mcp-sre": {
+      "type": "stdio",
+      "command": "/Users/sanjaym/Desktop/projects/k8s-mcp-sre/.venv/bin/python",
+      "args": [
+        "-m",
+        "k8s_mcp_sre.server"
+      ],
+      "env": {
+        "PYTHONPATH": "/Users/sanjaym/Desktop/projects/k8s-mcp-sre/src",
+        "KUBECONFIG": "/Users/sanjaym/.kube/config",
+        "K8S_MCP_READ_ONLY": "false",
+        "K8S_MCP_ALLOW_DELETE": "true",
+        "K8S_MCP_ALLOWED_NAMESPACES": "mcp-demo,default",
+        "K8S_MCP_AUDIT_LOG": "/Users/sanjaym/Desktop/projects/k8s-mcp-sre/audit.jsonl"
+      }
+    }
+  }
+}

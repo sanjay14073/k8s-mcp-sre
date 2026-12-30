@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=0.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "k8s-mcp-sre"
+version = "1.0.0"
+description = "Production-grade Kubernetes SRE Diagnostics MCP server built with Python & FastMCP"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Sanjay M" }]
+dependencies = [
+    "fastmcp>=4.2.0,<5.0.0",
+    "kubernetes>=31.0.0",
+    "pyyaml>=6.0.2",
+    "pydantic>=2.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+k8s-mcp-sre = "k8s_mcp_sre.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/k8s_mcp_sre"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]

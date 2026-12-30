@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s-mcp-sre
+  labels:
+    app: k8s-mcp-sre
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: k8s-mcp-sre
+  template:
+    metadata:
+      labels:
+        app: k8s-mcp-sre
+    spec:
+      serviceAccountName: k8s-mcp-sre
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: server
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.env.K8S_MCP_PORT }}
+          env:
+            - name: K8S_MCP_READ_ONLY
+              value: "{{ .Values.env.K8S_MCP_READ_ONLY }}"
+            - name: K8S_MCP_TRANSPORT
+              value: "{{ .Values.env.K8S_MCP_TRANSPORT }}"
+            - name: K8S_MCP_HOST
+              value: "{{ .Values.env.K8S_MCP_HOST }}"
+            - name: K8S_MCP_PORT
+              value: "{{ .Values.env.K8S_MCP_PORT }}"
+            - name: K8S_MCP_MAX_REPLICAS
+              value: "{{ .Values.env.K8S_MCP_MAX_REPLICAS }}"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

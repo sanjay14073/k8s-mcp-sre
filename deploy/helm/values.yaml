@@ -1,0 +1,17 @@
+replicaCount: 1
+image:
+  repository: ghcr.io/sanjay14073/k8s-mcp-sre
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+env:
+  K8S_MCP_READ_ONLY: "true"
+  K8S_MCP_TRANSPORT: "http"
+  K8S_MCP_HOST: "0.0.0.0"
+  K8S_MCP_PORT: "8000"
+  K8S_MCP_MAX_REPLICAS: "25"
+service:
+  type: ClusterIP
+  port: 8000
+rbac:
+  create: true
+  readOnlyClusterRole: true

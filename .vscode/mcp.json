@@ -1,0 +1,19 @@
+{
+  "servers": {
+    "k8s-mcp-sre": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "k8s_mcp_sre.server"
+      ],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src",
+        "KUBECONFIG": "${env:HOME}/.kube/config",
+        "K8S_MCP_READ_ONLY": "true",
+        "K8S_MCP_ALLOWED_NAMESPACES": "",
+        "K8S_MCP_AUDIT_LOG": "${workspaceFolder}/audit.jsonl"
+      }
+    }
+  }
+}

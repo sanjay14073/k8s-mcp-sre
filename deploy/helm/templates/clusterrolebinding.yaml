@@ -1,0 +1,14 @@
+{{- if .Values.rbac.create }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: k8s-mcp-sre-readonly
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: k8s-mcp-sre-readonly
+subjects:
+  - kind: ServiceAccount
+    name: k8s-mcp-sre
+    namespace: {{ .Release.Namespace }}
+{{- end }}
